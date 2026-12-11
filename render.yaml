@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: pulseworks-ai-api
+    runtime: node
+    plan: free
+    rootDir: pulseworks-ai-main-3/pulseworks-backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: FRONTEND_ORIGINS
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_BOOTSTRAP_SECRET
+        generateValue: true
